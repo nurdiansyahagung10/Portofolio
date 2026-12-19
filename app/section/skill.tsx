@@ -170,7 +170,7 @@ export default function Skill() {
   return (
     <section
       data-nav-theme="light"
-      className="pt-20 2xl:container mx-auto overflow-hidden bg-stone-100"
+      className="py-12 md:py-16 2xl:container mx-auto overflow-hidden bg-stone-100"
     >
       <div className="container mx-auto">
         <div
@@ -183,7 +183,7 @@ export default function Skill() {
       <div
         ref={trackRef}
         data-cursor-text="Drag here"
-        className="hover-target flex overflow-x-auto w-full mt-20 border border-stone-300 items-stretch no-scrollbar md:cursor-none! select-none"
+        className="hover-target flex overflow-x-auto w-full mt-12 md:mt-14 border border-stone-300 items-stretch no-scrollbar snap-x snap-mandatory md:snap-none md:cursor-none! select-none"
       >
         {SERVICES.map((item, i) => (
           <motion.div
@@ -197,20 +197,20 @@ export default function Skill() {
               ease: "easeOut",
             }}
             whileHover={{ y: -4 }}
-            className="group shrink-0 flex flex-col hover:bg-stone-200 transition-colors duration-300 p-10 md:w-120 w-80 border-stone-300 border-e"
+            className="group shrink-0 snap-start flex flex-col hover:bg-stone-200 transition-colors duration-300 p-7 sm:p-8 md:p-10 w-[82vw] max-w-[330px] md:max-w-none md:w-120 border-stone-300 border-e"
           >
             <div className="flex justify-between items-start">
-              <span className="rounded-full w-12 h-12 bg-stone-200 group-hover:bg-stone-950 group-hover:text-white flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+              <span className="rounded-full w-11 h-11 md:w-12 md:h-12 bg-stone-200 group-hover:bg-stone-950 group-hover:text-white flex items-center justify-center transition-all duration-300 group-hover:scale-110">
                 {item.icon}
               </span>
               <span className="text-xs font-mono text-stone-500">{item.no}</span>
             </div>
 
-            <div className="mt-16 pb-6 mb-6 border-b border-stone-300">
+            <div className="mt-10 md:mt-16 pb-5 md:pb-6 mb-5 md:mb-6 border-b border-stone-300">
               <span className="xl:text-3xl text-2xl">{item.title}</span>
             </div>
 
-            <span className="text-stone-500">{item.desc}</span>
+            <span className="text-sm md:text-base text-stone-500">{item.desc}</span>
           </motion.div>
         ))}
       </div>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" fill="#E7E5E4"/>
+  <rect x="48" y="48" width="1504" height="904" rx="12" stroke="#D6D3D1" stroke-width="1.5"/>
+  <line x1="760" y1="480" x2="840" y2="480" stroke="#A8A29E" stroke-width="1.5"/>
+  <line x1="800" y1="440" x2="800" y2="520" stroke="#A8A29E" stroke-width="1.5"/>
+  <text x="800" y="564" text-anchor="middle" fill="#78716C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" letter-spacing="6">PROJECT PREVIEW</text>
+</svg>

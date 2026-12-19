@@ -8,9 +8,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 export default function SmoothScrollProvider() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const lenis = new Lenis({
-      duration: 1.15,
+      lerp: 0.075,
+      wheelMultiplier: 0.88,
+      touchMultiplier: 1.4,
       smoothWheel: true,
     });
 
@@ -25,13 +28,42 @@ export default function SmoothScrollProvider() {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    const handleRefresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", handleRefresh);
-    document.fonts?.ready?.then(handleRefresh);
-    ScrollTrigger.refresh();
+    const onScrollTriggerRefresh = () => {
+      lenis.resize();
+    };
+    ScrollTrigger.addEventListener("refresh", onScrollTriggerRefresh);
+
+    let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleRefresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        lenis.resize();
+      }, 120);
+    };
+
+    // Sync after initial paint, fonts, full load, and any dynamic height change (images / GitHub heatmap / explored mount)
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      lenis.resize();
+    });
+
+    window.addEventListener("load", scheduleRefresh);
+    document.fonts?.ready?.then(scheduleRefresh);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(scheduleRefresh);
+      resizeObserver.observe(document.body);
+      resizeObserver.observe(document.documentElement);
+    }
 
     return () => {
-      window.removeEventListener("load", handleRefresh);
+      cancelAnimationFrame(rafId);
+      if (refreshTimer) clearTimeout(refreshTimer);
+      resizeObserver?.disconnect();
+      window.removeEventListener("load", scheduleRefresh);
+      ScrollTrigger.removeEventListener("refresh", onScrollTriggerRefresh);
       lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(onTick);
       lenis.destroy();

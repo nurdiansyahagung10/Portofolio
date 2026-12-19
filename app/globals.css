@@ -140,7 +140,7 @@
 }
 
 @theme inline {
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  --animate-spotlight: spotlight 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 forwards;
 }
 
 @utility no-scrollbar {
@@ -162,7 +162,11 @@
 @keyframes spotlight {
   0% {
     opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
+    transform: translate(-50%, -40%) scale(0.2);
+  }
+
+  45% {
+    opacity: 0.85;
   }
 
   100% {

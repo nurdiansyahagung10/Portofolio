@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const GITHUB_USERNAME = "nurdiansyahagung10";
-const DEFAULT_JOINED_YEAR = 2023;
+const DEFAULT_JOINED_YEAR = 2021;
 
 const EMPTY_CONTRIBUTIONS = {
   totalContributions: 0,
@@ -21,19 +21,22 @@ export async function GET() {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
 
-    const userRes = await fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}`,
-      {
-        headers: restHeaders,
-        cache: "no-store",
-      }
-    );
+    // Use authenticated /user when token is present so total_private_repos is included when permitted
+    const userEndpoint = token
+      ? "https://api.github.com/user"
+      : `https://api.github.com/users/${GITHUB_USERNAME}`;
+
+    const userRes = await fetch(userEndpoint, {
+      headers: restHeaders,
+      cache: "no-store",
+    });
 
     const user = userRes.ok ? await userRes.json() : null;
 
     let contributions = EMPTY_CONTRIBUTIONS;
 
     if (token) {
+      // Omit `from`/`to` so GitHub returns the exact rolling 1-year calendar shown on the profile page
       const query = `
         query {
           viewer {
@@ -79,8 +82,12 @@ export async function GET() {
       ? new Date(user.created_at).getFullYear()
       : DEFAULT_JOINED_YEAR;
 
+    const totalRepos =
+      (Number(user?.public_repos) || 0) +
+      (Number(user?.total_private_repos) || 0);
+
     return NextResponse.json({
-      repos: Number(user?.public_repos) || 0,
+      repos: totalRepos,
       followers: Number(user?.followers) || 0,
       joinedYear: Number.isFinite(joinedYear) ? joinedYear : DEFAULT_JOINED_YEAR,
       contributions,

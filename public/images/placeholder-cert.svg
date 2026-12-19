@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" fill="#E7E5E4"/>
+  <rect x="56" y="56" width="1488" height="888" rx="8" stroke="#D6D3D1" stroke-width="1.5"/>
+  <rect x="76" y="76" width="1448" height="848" rx="4" stroke="#D6D3D1" stroke-width="1" stroke-dasharray="6 6"/>
+  <text x="800" y="508" text-anchor="middle" fill="#78716C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" letter-spacing="6">CERTIFICATE</text>
+</svg>

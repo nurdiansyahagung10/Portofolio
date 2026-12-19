@@ -17,7 +17,7 @@ export default function BackdropBlur({ isOpen, onClose }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
           onClick={onClose}
-          className="fixed inset-0 z-10 bg-black/35 backdrop-blur-md md:hidden"
+          className="pointer-events-auto fixed inset-0 z-10 bg-black/35 backdrop-blur-md md:hidden"
         />
       )}
     </AnimatePresence>

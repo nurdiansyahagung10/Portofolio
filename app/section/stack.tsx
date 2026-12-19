@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import TextAnimate from "../components/textAnimate";
+import RiseReveal from "../components/riseReveal";
 import { Chip, Package, Server, TableLayout } from "@boxicons/react";
 import {
   SiCloudflare,
@@ -79,10 +80,10 @@ function TechPill({
 
 export default function Stack() {
   return (
-    <section data-nav-theme="light" className="mt-30 container mx-auto">
-      <div className="grid md:flex lg:grid-cols-2 md:px-0 px-6 justify-between gap-5 items-end">
-        <div className="flex flex-col">
-          <span className="text-sm">Stack / capabilities</span>
+    <section data-nav-theme="light" className="py-12 md:py-16 container mx-auto">
+      <div className="grid md:flex lg:grid-cols-2 md:px-0 px-6 justify-between gap-6 md:gap-10 items-end">
+        <div className="flex flex-col gap-2">
+          <span className="text-sm text-stone-500">Stack / capabilities</span>
 
           <div
             className={`xl:text-7xl lg:text-6xl md:text-5xl text-4xl md:max-w-full max-w-xl ${playFair.className}`}
@@ -90,16 +91,16 @@ export default function Stack() {
             <TextAnimate text="The foundation behind every product I build." />
           </div>
         </div>
-        <div className="lg:w-150">
+        <RiseReveal className="lg:w-150" delay={0.08}>
           <p className="text-stone-500 md:text-base text-sm">
             A combination of development, design, and system thinking used to
             transform ideas into scalable digital products, focusing on
             performance, usability, and real-world problem solving.
           </p>
-        </div>
+        </RiseReveal>
       </div>
 
-      <div className="mt-18 flex flex-col border-y border-stone-300 overflow-hidden">
+      <div className="mt-12 md:mt-14 flex flex-col border-y border-stone-300 overflow-hidden">
         <div className="grid md:grid-cols-2 grid-cols-1">
           <motion.div
             custom={0}
