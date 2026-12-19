@@ -1,12 +1,25 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+
 type Props = {
-    isOpen: boolean;
-}
+  isOpen: boolean;
+  onClose?: () => void;
+};
 
-export default function BackdropBlur({ isOpen }: Props) {
-
-    return (
-        <div className={`fixed top-0 left-0 right-0 -z-10 scale-0 bottom-0 bg-transparent transition-[backdrop-filter,background-color] duration-500 backdrop-blur-none ${isOpen ? 'bg-black/35! backdrop-blur-md! scale-100' : ''} `}>
-
-        </div>
-    );
+export default function BackdropBlur({ isOpen, onClose }: Props) {
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          onClick={onClose}
+          className="fixed inset-0 z-10 bg-black/35 backdrop-blur-md md:hidden"
+        />
+      )}
+    </AnimatePresence>
+  );
 }
